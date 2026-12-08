@@ -1,3 +1,26 @@
+### Version 5.8.3 (10th December 2026)
+#### Added
+- Added an Expo config plugin to the `react-native-adjust` package (https://github.com/adjust/react_native_sdk/pull/277). To use it, add `react-native-adjust` to the `plugins` array of your `app.json`:
+  ```json
+  {
+    "expo": {
+      "plugins": ["react-native-adjust"]
+    }
+  }
+  ```
+  When the native projects are generated, the plugin links the `AdServices`, `AdSupport`, `AppTrackingTransparency` and `StoreKit` frameworks on iOS, and adds the Google Play Services advertising identifier and Install Referrer libraries on Android. The plugin has the following options, all of them optional:
+  - `useSwiftPackageManager`: set it to `true` to resolve the native iOS SDK through Swift Package Manager instead of CocoaPods.
+  - `useGoogleOdmPlugin`: set it to `true` to install the Google On-Device Measurement (ODM) plugin on iOS. Your app also needs the Google Ads On-Device Conversion iOS SDK (for example, through Firebase Analytics 11.14.0 or later, or by adding the `GoogleAdsOnDeviceConversion` pod with the `expo-build-properties` plugin).
+  - `metaInstallReferrer`: set it to `true` to add the Adjust Meta install referrer plugin on Android.
+
+  If you are using the `@config-plugins/react-native-adjust` package, remove it from your app and from the `plugins` array. Its `sdkSignature` and `targetAndroid12` options are not needed anymore.
+
+#### Native SDKs
+- [iOS@v5.8.2][ios_sdk_v5.8.2]
+- [Android@v5.8.1][android_sdk_v5.8.1]
+
+---
+
 ### Version 5.8.2 (24th November 2026)
 #### Added
 - Added opt-in support for resolving the native iOS SDK through Swift Package Manager instead of CocoaPods (requires React Native 0.75 or later). To enable it, add the following to your `ios/Podfile` before the `target` block and run `pod install`:

@@ -20,7 +20,12 @@
         "type": "git",
         "url": "git://github.com/adjust/react_native_sdk.git"
     },
-    "devDependencies": {
-        "@expo/config-plugins": "^54.0.1"
+    "peerDependencies": {
+        "expo": "*"
+    },
+    "peerDependenciesMeta": {
+        "expo": {
+            "optional": true
+        }
     }
 }

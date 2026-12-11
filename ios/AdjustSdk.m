@@ -552,6 +552,29 @@ RCT_EXPORT_METHOD(setExternalDeviceIdInDelay:(NSString *)externalDeviceId) {
     [Adjust setExternalDeviceIdInDelay:externalDeviceId];
 }
 
+RCT_EXPORT_METHOD(setExternalUserId:(NSString *)externalUserId) {
+    if (!([self isFieldValid:externalUserId])) {
+        return;
+    }
+    [Adjust setExternalUserId:externalUserId];
+}
+
+RCT_EXPORT_METHOD(getExternalUserId:(RCTResponseSenderBlock)callback) {
+    [Adjust externalUserIdWithCompletionHandler:^(NSString * _Nullable externalUserId) {
+        if (callback) {
+            if (nil == externalUserId) {
+                callback(@[[NSNull null]]);
+            } else {
+                callback(@[externalUserId]);
+            }
+        }
+    }];
+}
+
+RCT_EXPORT_METHOD(removeExternalUserId) {
+    [Adjust removeExternalUserId];
+}
+
 RCT_EXPORT_METHOD(isEnabled:(RCTResponseSenderBlock)callback) {
     [Adjust isEnabledWithCompletionHandler:^(BOOL isEnabled) {
         if (callback) {

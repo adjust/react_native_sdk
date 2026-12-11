@@ -141,6 +141,18 @@ Adjust.setExternalDeviceIdInDelay = function(externalDeviceId) {
     module_adjust.setExternalDeviceIdInDelay(externalDeviceId);
 };
 
+Adjust.setExternalUserId = function(externalUserId) {
+    module_adjust.setExternalUserId(externalUserId);
+};
+
+Adjust.getExternalUserId = function(callback) {
+    module_adjust.getExternalUserId(callback);
+};
+
+Adjust.removeExternalUserId = function() {
+    module_adjust.removeExternalUserId();
+};
+
 Adjust.isEnabled = function(callback) {
     module_adjust.isEnabled(callback);
 };

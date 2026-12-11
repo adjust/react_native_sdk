@@ -835,6 +835,30 @@ public class Adjust extends ReactContextBaseJavaModule implements
     }
 
     @ReactMethod
+    public void setExternalUserId(final String externalUserId) {
+        com.adjust.sdk.Adjust.setExternalUserId(getReactApplicationContext(), externalUserId);
+    }
+
+    @ReactMethod
+    public void getExternalUserId(final Callback callback) {
+        com.adjust.sdk.Adjust.getExternalUserId(
+            getReactApplicationContext(),
+            new com.adjust.sdk.OnExternalUserIdReadListener() {
+                @Override
+                public void onExternalUserIdRead(String externalUserId) {
+                    if (callback != null) {
+                        callback.invoke(externalUserId);
+                    }
+                }
+            });
+    }
+
+    @ReactMethod
+    public void removeExternalUserId() {
+        com.adjust.sdk.Adjust.removeExternalUserId(getReactApplicationContext());
+    }
+
+    @ReactMethod
     public void isEnabled(final Callback callback) {
         com.adjust.sdk.Adjust.isEnabled(
             getReactApplicationContext(),

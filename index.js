@@ -182,7 +182,7 @@ Adjust.getLastDeeplink = function(callback) {
 };
 
 Adjust.getSdkVersion = function(callback) {
-    module_adjust.getSdkVersion("react-native5.8.3", callback);
+    module_adjust.getSdkVersion("react-native5.9.0", callback);
 };
 
 Adjust.componentWillUnmount = function() {
@@ -367,7 +367,7 @@ Adjust.teardown = function(testParam) {
 
 var AdjustConfig = function(appToken, environment) {
     // common
-    this.sdkPrefix = "react-native5.8.3";
+    this.sdkPrefix = "react-native5.9.0";
     this.appToken = appToken;
     this.environment = environment;
     this.logLevel = null;

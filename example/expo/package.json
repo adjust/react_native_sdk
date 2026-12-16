@@ -1,0 +1,18 @@
+{
+  "name": "adjustexpoexample",
+  "version": "1.0.0",
+  "main": "index.js",
+  "dependencies": {
+    "expo": "~58.1.1",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-adjust": "../../temp",
+    "react-native-safe-area-context": "~5.11.1"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios"
+  },
+  "private": true
+}

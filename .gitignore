@@ -51,10 +51,10 @@ yarn-error.log
 *.jsbundle
 .metro-health-check*
 
-# example app
-example/.yarn
-example/vendor/bundle/
-example/coverage/
+# example apps
+example/*/.yarn
+example/*/vendor/bundle/
+example/*/coverage/
 
 # test app
 test/app/.yarn

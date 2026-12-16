@@ -1893,9 +1893,9 @@ PODS:
     - React-RCTFBReactNativeSpec
     - ReactCommon/turbomodule/core
     - SocketRocket
-  - react-native-adjust (5.8.2):
+  - react-native-adjust (5.9.0):
     - React-Core
-  - react-native-adjust-test (5.8.2):
+  - react-native-adjust-test (5.9.0):
     - React
   - React-NativeModulesApple (0.83.5):
     - boost
@@ -2749,8 +2749,8 @@ SPEC CHECKSUMS:
   React-logger: 661e84a3f43439fc2e81478b7d055c3edc44697b
   React-Mapbuffer: 05f0d11c9c28b80913abdd580840d5a3b1e75328
   React-microtasksnativemodule: d433adcf1a5e2f7e6d1fcef57b42efd76aa0aded
-  react-native-adjust: b007d1188bbeda5b17f2724485d07497cb4f410c
-  react-native-adjust-test: 7c09c61b20d3a9c8b7bc2763a8979af2253d4460
+  react-native-adjust: e866f7930ced927aa1ed03cf3b458abb967323a7
+  react-native-adjust-test: 3726450e3cf775a80c7a3e39d06b1094ab77a722
   React-NativeModulesApple: 9070626e7bc2b0b1efd106ce5ff9d4c207ef0ad6
   React-networking: e26aade54c2eeff9f1e60336e26202965895dc2a
   React-oscompat: 7427e1c3527c66edd789d63d0603c68b52b50a12
@@ -2787,6 +2787,6 @@ SPEC CHECKSUMS:
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
   Yoga: 897e8c1fb1fd80c3c01231ed4ec8c1ffa652c29f
 
-PODFILE CHECKSUM: 69bd7eb8a9f690cb635aae5536754b3111b3d89f
+PODFILE CHECKSUM: cd1214a8702c3fc304b7fa526d528282b0fa11be
 
 COCOAPODS: 1.16.2

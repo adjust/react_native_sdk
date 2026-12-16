@@ -141,6 +141,18 @@ Adjust.setExternalDeviceIdInDelay = function(externalDeviceId) {
     module_adjust.setExternalDeviceIdInDelay(externalDeviceId);
 };
 
+Adjust.setExternalUserId = function(externalUserId) {
+    module_adjust.setExternalUserId(externalUserId);
+};
+
+Adjust.getExternalUserId = function(callback) {
+    module_adjust.getExternalUserId(callback);
+};
+
+Adjust.removeExternalUserId = function() {
+    module_adjust.removeExternalUserId();
+};
+
 Adjust.isEnabled = function(callback) {
     module_adjust.isEnabled(callback);
 };
@@ -170,7 +182,7 @@ Adjust.getLastDeeplink = function(callback) {
 };
 
 Adjust.getSdkVersion = function(callback) {
-    module_adjust.getSdkVersion("react-native5.8.2", callback);
+    module_adjust.getSdkVersion("react-native5.9.0", callback);
 };
 
 Adjust.componentWillUnmount = function() {
@@ -355,7 +367,7 @@ Adjust.teardown = function(testParam) {
 
 var AdjustConfig = function(appToken, environment) {
     // common
-    this.sdkPrefix = "react-native5.8.2";
+    this.sdkPrefix = "react-native5.9.0";
     this.appToken = appToken;
     this.environment = environment;
     this.logLevel = null;

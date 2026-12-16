@@ -1,12 +1,13 @@
 {
     "name": "react-native-adjust",
     "description": "Adjust React Native SDK",
-    "version": "5.8.2",
+    "version": "5.9.0",
     "main": "index.js",
     "author": "Adjust",
     "license": "MIT",
     "keywords": [
         "react-native",
+        "expo",
         "ios",
         "android",
         "adjust"
@@ -18,5 +19,13 @@
     "repository": {
         "type": "git",
         "url": "git://github.com/adjust/react_native_sdk.git"
+    },
+    "peerDependencies": {
+        "expo": "*"
+    },
+    "peerDependenciesMeta": {
+        "expo": {
+            "optional": true
+        }
     }
 }

@@ -276,5 +276,8 @@ declare module 'react-native-adjust' {
     enablePlayStoreKidsComplianceInDelay: () => void
     disablePlayStoreKidsComplianceInDelay: () => void
     setExternalDeviceIdInDelay:(externalDeviceId: string) => void
+    setExternalUserId: (externalUserId: string) => void
+    getExternalUserId: (callback: (externalUserId: string | null) => void) => void
+    removeExternalUserId: () => void
   }
 }

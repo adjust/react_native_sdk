@@ -2,13 +2,14 @@ require 'json'
 
 package = JSON.parse(File.read(File.join(__dir__, 'package.json')))
 
-ADJUST_IOS_SDK_VERSION = '5.8.2' unless defined?(ADJUST_IOS_SDK_VERSION)
+ADJUST_IOS_SDK_VERSION = '5.9.0' unless defined?(ADJUST_IOS_SDK_VERSION)
 ADJUST_SPM_URL         = 'https://github.com/adjust/ios_sdk' unless defined?(ADJUST_SPM_URL)
 
 Pod::Spec.new do |s|
-  spm_requested    = defined?($RNAdjustUseSPM) && $RNAdjustUseSPM == true
+  # The native iOS SDK comes as a Swift package, unless the Podfile says `$RNAdjustUseSPM = false`.
+  spm_disabled     = defined?($RNAdjustUseSPM) && $RNAdjustUseSPM == false
   spm_available    = defined?(spm_dependency) ? true : false
-  use_spm          = spm_requested && spm_available
+  use_spm          = !spm_disabled && spm_available
   odm_requested    = defined?($RNAdjustUseGoogleOdmPlugin) && $RNAdjustUseGoogleOdmPlugin == true
 
   s.name           = package['name']
@@ -28,8 +29,14 @@ Pod::Spec.new do |s|
 
   s.dependency 'React-Core'
 
-  if spm_requested && !spm_available
-    Pod::UI.warn "#{s.name}: $RNAdjustUseSPM set but React Native's spm_dependency helper is unavailable (requires RN 0.75+). Falling back to CocoaPods for the native SDK."
+  # CocoaPods trunk is read-only since 2nd December 2026, so newer native SDK versions are not published there.
+  # The podspec is read several times during one install, the reminder is shown once.
+  unless use_spm || $RNAdjustCocoaPodsReminderShown
+    $RNAdjustCocoaPodsReminderShown = true
+    reason = spm_disabled ? '$RNAdjustUseSPM is set to false' : "React Native's spm_dependency helper is unavailable (requires RN 0.75+)"
+    Pod::UI.warn "#{s.name}: #{reason}, so the native iOS SDK is resolved through CocoaPods. " \
+                 "Adjust #{ADJUST_IOS_SDK_VERSION} is not on CocoaPods trunk, so make sure that your Podfile has this line: " \
+                 "pod 'Adjust', :git => '#{ADJUST_SPM_URL}.git', :tag => 'v#{ADJUST_IOS_SDK_VERSION}'"
   end
 
   if use_spm

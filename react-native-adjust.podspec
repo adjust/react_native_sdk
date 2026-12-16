@@ -2,7 +2,7 @@ require 'json'
 
 package = JSON.parse(File.read(File.join(__dir__, 'package.json')))
 
-ADJUST_IOS_SDK_VERSION = '5.8.2' unless defined?(ADJUST_IOS_SDK_VERSION)
+ADJUST_IOS_SDK_VERSION = '5.9.0' unless defined?(ADJUST_IOS_SDK_VERSION)
 ADJUST_SPM_URL         = 'https://github.com/adjust/ios_sdk' unless defined?(ADJUST_SPM_URL)
 
 Pod::Spec.new do |s|

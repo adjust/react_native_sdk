@@ -1,5 +1,6 @@
-### Version 5.8.3 (10th December 2026)
+### Version 5.9.0 (16th December 2026)
 #### Added
+- Added support for external user ID, a custom value that you can assign to a user. You can set, read and remove it by calling the `setExternalUserId`, `getExternalUserId` and `removeExternalUserId` methods of the `Adjust` API.
 - Added an Expo config plugin to the `react-native-adjust` package (https://github.com/adjust/react_native_sdk/pull/277). To use it, add `react-native-adjust` to the `plugins` array of your `app.json`:
   ```json
   {
@@ -9,15 +10,24 @@
   }
   ```
   When the native projects are generated, the plugin links the `AdServices`, `AdSupport`, `AppTrackingTransparency` and `StoreKit` frameworks on iOS, and adds the Google Play Services advertising identifier and Install Referrer libraries on Android. The plugin has the following options, all of them optional:
-  - `useSwiftPackageManager`: set it to `true` to resolve the native iOS SDK through Swift Package Manager instead of CocoaPods.
+  - `useSwiftPackageManager`: set it to `false` to resolve the native iOS SDK through CocoaPods instead of Swift Package Manager. The plugin then points CocoaPods to the native iOS SDK GitHub repository by itself, you don't need to add anything to your app.
   - `useGoogleOdmPlugin`: set it to `true` to install the Google On-Device Measurement (ODM) plugin on iOS. Your app also needs the Google Ads On-Device Conversion iOS SDK (for example, through Firebase Analytics 11.14.0 or later, or by adding the `GoogleAdsOnDeviceConversion` pod with the `expo-build-properties` plugin).
   - `metaInstallReferrer`: set it to `true` to add the Adjust Meta install referrer plugin on Android.
 
   If you are using the `@config-plugins/react-native-adjust` package, remove it from your app and from the `plugins` array. Its `sdkSignature` and `targetAndroid12` options are not needed anymore.
 
+#### Changed
+- The native iOS SDK is now resolved through Swift Package Manager by default (requires React Native 0.75 or later). CocoaPods trunk is read-only since 2nd December 2026, so the Adjust iOS SDK `5.9.0` is not published there. The `$RNAdjustUseSPM = true` line in your `ios/Podfile` is not needed anymore.
+  - If you are using React Native older than 0.75, or you want to keep resolving the native iOS SDK through CocoaPods, add the following to your `ios/Podfile` before the `target` block and run `pod install`:
+    ```ruby
+    $RNAdjustUseSPM = false
+    pod 'Adjust', :git => 'https://github.com/adjust/ios_sdk.git', :tag => 'v5.9.0'
+    ```
+  - If your `Podfile` still has the `pod 'Adjust/AdjustGoogleOdm'` line, remove it and use the `$RNAdjustUseGoogleOdmPlugin` flag instead. Keeping that line adds the native iOS SDK to your app twice.
+
 #### Native SDKs
-- [iOS@v5.8.2][ios_sdk_v5.8.2]
-- [Android@v5.8.1][android_sdk_v5.8.1]
+- [iOS@v5.9.0][ios_sdk_v5.9.0]
+- [Android@v5.9.0][android_sdk_v5.9.0]
 
 ---
 
@@ -908,6 +918,7 @@ In case you were using beta version of the SDK v5, please switch to the official
 [ios_sdk_v5.8.0]: https://github.com/adjust/ios_sdk/tree/v5.8.0
 [ios_sdk_v5.8.1]: https://github.com/adjust/ios_sdk/tree/v5.8.1
 [ios_sdk_v5.8.2]: https://github.com/adjust/ios_sdk/tree/v5.8.2
+[ios_sdk_v5.9.0]: https://github.com/adjust/ios_sdk/tree/v5.9.0
 
 [android_sdk_v4.10.4]: https://github.com/adjust/android_sdk/tree/v4.10.4
 [android_sdk_v4.11.0]: https://github.com/adjust/android_sdk/tree/v4.11.0
@@ -958,3 +969,4 @@ In case you were using beta version of the SDK v5, please switch to the official
 [android_sdk_v5.6.1]: https://github.com/adjust/android_sdk/tree/v5.6.1
 [android_sdk_v5.8.0]: https://github.com/adjust/android_sdk/tree/v5.8.0
 [android_sdk_v5.8.1]: https://github.com/adjust/android_sdk/tree/v5.8.1
+[android_sdk_v5.9.0]: https://github.com/adjust/android_sdk/tree/v5.9.0

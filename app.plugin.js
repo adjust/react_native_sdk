@@ -21,6 +21,16 @@ const ADJUST_ANDROID_SDK_VERSION = (() => {
   return match[1];
 })();
 
+// with CocoaPods, the native iOS SDK is taken from its repository at this version
+const ADJUST_IOS_SDK_VERSION = (() => {
+  const podspec = fs.readFileSync(path.join(__dirname, 'react-native-adjust.podspec'), 'utf8');
+  const match = podspec.match(/ADJUST_IOS_SDK_VERSION\s*=\s*'([0-9.]+)'/);
+  if (!match) {
+    throw new Error('react-native-adjust: cannot read the native iOS SDK version');
+  }
+  return match[1];
+})();
+
 // optional system frameworks the native iOS SDK uses when they are linked to the app
 const IOS_FRAMEWORKS = [
   'AdServices.framework',
@@ -71,8 +81,11 @@ const withIosFrameworks = (config) => {
 const withPodfileFlags = (config, { useSwiftPackageManager, useGoogleOdmPlugin }) => {
   return withPodfile(config, (config) => {
     const lines = [];
-    if (useSwiftPackageManager) {
-      lines.push('$RNAdjustUseSPM = true');
+    if (!useSwiftPackageManager) {
+      // the native iOS SDK is a Swift package by default; with CocoaPods it has to come from
+      // its repository, because CocoaPods trunk is read-only and has no version after 5.8.2
+      lines.push('$RNAdjustUseSPM = false');
+      lines.push(`pod 'Adjust', :git => 'https://github.com/adjust/ios_sdk.git', :tag => 'v${ADJUST_IOS_SDK_VERSION}'`);
     }
     if (useGoogleOdmPlugin) {
       lines.push('$RNAdjustUseGoogleOdmPlugin = true');
@@ -137,7 +150,7 @@ const withAdjust = (config, props = {}) => {
 
   config = withIosFrameworks(config);
   config = withPodfileFlags(config, {
-    useSwiftPackageManager: props.useSwiftPackageManager === true,
+    useSwiftPackageManager: props.useSwiftPackageManager !== false,
     useGoogleOdmPlugin: props.useGoogleOdmPlugin === true,
   });
   config = withAndroidDependencies(config, {

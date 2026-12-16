@@ -1,4 +1,4 @@
-# Embeds AdjustSigSdk.framework when the native SDK comes from SPM ($RNAdjustUseSPM).
+# Embeds AdjustSigSdk.framework when the native SDK comes from SPM (the default).
 # Loaded by the podspec; apps don't call anything.
 #
 # CocoaPods embeds only the SPM product the podspec declares, not AdjustSigSdk, so without

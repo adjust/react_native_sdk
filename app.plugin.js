@@ -108,20 +108,27 @@ const withAndroidDependencies = (config, { metaInstallReferrer }) => {
 
 // Expo reads the app config several times during one prebuild, so each warning is shown only once
 const shownWarnings = new Set();
-const warnOnce = (message) => {
-  if (!shownWarnings.has(message)) {
-    shownWarnings.add(message);
-    WarningAggregator.addWarningAndroid('react-native-adjust', message);
+const warnOnce = (platform, message) => {
+  const key = `${platform}: ${message}`;
+  if (!shownWarnings.has(key)) {
+    shownWarnings.add(key);
+    const addWarning = platform === 'ios' ? WarningAggregator.addWarningIOS : WarningAggregator.addWarningAndroid;
+    addWarning('react-native-adjust', message);
   }
 };
 
 // options of the community plugin that SDK v5 doesn't need anymore
 const warnAboutOldOptions = (props) => {
-  if (props.sdkSignature) {
-    warnOnce('The "sdkSignature" option is not needed anymore, the Adjust SDK v5 contains the signature library. Remove the option and the signature library files.');
+  // "sdkSignature" had one library path per platform, so the warning is shown for each platform that has one
+  const sdkSignature = props.sdkSignature || {};
+  const signatureLibraries = { android: 'aar', ios: 'xcframework' };
+  for (const platform of Object.keys(signatureLibraries)) {
+    if (sdkSignature[platform]) {
+      warnOnce(platform, `The "sdkSignature" option is not needed anymore, the Adjust SDK v5 contains the signature library. Remove the option and the ${signatureLibraries[platform]} file.`);
+    }
   }
   if (props.targetAndroid12) {
-    warnOnce('The "targetAndroid12" option is not needed anymore, the Adjust SDK adds the AD_ID permission by itself. Remove the option.');
+    warnOnce('android', 'The "targetAndroid12" option is not needed anymore, the Adjust SDK adds the AD_ID permission by itself. Remove the option.');
   }
 };
 
